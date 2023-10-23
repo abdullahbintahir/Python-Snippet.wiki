@@ -1,0 +1,142 @@
+'Disable alerts
+Application.DisplayAlerts = False
+
+'Sorting amounts highest to lowest
+Range(" ").Sort Key1:=_CellInTheSortingColumn_, Order1:=xlDescending, Header:=xlYes
+
+'Filtering in by single criteria
+Range().AutoFilter Field:=_ColumnNumber_, Criteria1:="_Text/value_"
+
+'Filtering in based on array
+Range().AutoFilter Field:=_ColumnNumber_, Criteria1:=Array("Text1","Text2","Text3"), Operator:= xlFilterValues
+
+'Deleting visible cells only except header
+Range().Offset(1, 0).SpecialCells(xlCellTypeVisible).EntireRow.Delete
+
+'For each loop including breaking the loop
+For each i in Range()
+  _Operation_
+  Break For
+Next i
+
+'If/ else condition
+If _condition_ then
+ _Operation_
+Else
+End if
+
+'Removing duplicates from a range
+Range().RemoveDuplicates Columns:=_n_, Header:=xlNo
+
+'Msgbox with yes/no buttons
+Var_name = MsgBox("_QuestionText_", vbQuestion + vbYesNo + vbDefaultButton1, "_WindowName_")
+
+'Get file path/directories
+Var_name = Application.GetOpenFilename(, , "_WindowName_",,True)
+
+'Copy Paste the range
+Range().copy
+Range().PasteSpecial xlPasteValues
+Application.CutCopyMode = False
+
+'Open an existing workbook
+Workbooks.open _Path_
+
+'Close a workbook
+Workbooks(_name_).close
+
+'Address of range or cell
+Range().address
+Activecell.address
+
+'Column number or row number
+Range().column
+Range().row
+
+'offsetting
+Range().offset(_NumberOfRows_,_NumberOfColumns_)
+
+'Inset a formula
+ActiveCell.Formula = "=_Formula_"
+Note: Text within the formula needs to have 2 double quotes i.e. ""Amount""
+
+'Autofill/ Drag down
+Range().AutoFill Destination:=Range()
+
+'Toggle autofilter on/off
+Cells.autofilter
+
+'clear filtering
+cells.showalldata
+
+'Inserting a column or row
+Selection.Insert Shift:=xlToRight, CopyOrigin:=xlFormatFromLeftOrAbove
+
+'deleting a column or row
+Selection.Delete Shift:=xlToLeft
+
+'Input box
+Var_Name = InputBox("_QuestionText_", "_WindowName_")
+
+'Merging cells
+Range().merge
+
+'Formatting numbers as comma seperated
+Selection.Style = "Comma"
+
+'Alignment of text
+Range().HorizontalAlignment = xlCenter
+
+'putting borders
+Range().Borders.LineStyle = xlContinuous
+
+'Hiding gridlines
+ActiveWindow.DisplayGridlines = False
+
+'Advanced filter
+ Range().AdvancedFilter Action:=xlFilterInPlace, CriteriaRange:=Range(), Unique:=False
+
+'Font size
+Range().Font.Size = 16
+
+'Autofit a column
+Columns().EntireColumn.AutoFit
+
+'Adding a hyperlink
+ ActiveSheet.Hyperlinks.Add Anchor:=_Selection_, Address:="_https_", TextToDisplay:="_Text_"
+
+'Format specific words in a text
+ActiveCell.Characters(Start:=23, Length:=28).Font.Underline = xlUnderlineStyleSingle
+
+'Dynamic file path
+ActiveWorkbook.SaveAs Environ("USERPROFILE") & "\Downloads\DTIT " & Format(Date, "MMMM DD YYYY") & ".xlsx"
+
+'Hiding a worksheet
+activesheet.visible=False
+
+'Hide a column
+Columns(1).hidden=True
+
+'Attaching excel file with email and writing that email
+    Dim OlApp As Outlook.Application
+    Dim ObjMail As Outlook.MailItem
+
+    Set OlApp = Outlook.Application
+    Set ObjMail = OlApp.CreateItem(olMailItem)
+
+    With ObjMail
+        .Display
+        .To = "Email1;Email2,Email3,Email4"
+        .CC = "Email5;Email6"
+        .Subject = "DetectIT " & Format(Date, "MMMM DD YYYY")
+        .HTMLBody = "<div style='font:14 Verdana'>" _
+                    & "Hello" & "<br>" & "<br>" _
+                    & "I hope this email finds you well" & "<br>" _
+                    & "Regards" "<br>" & .HTMLBody
+        .Attachments.Add ActiveWorkbook.FullName
+
+    End With
+
+    Set OlApp = Nothing
+    Set ObjMail = Nothing
+
