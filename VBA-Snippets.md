@@ -1,5 +1,5 @@
 'Disable alerts
-      Application.DisplayAlerts = False
+      '''Application.DisplayAlerts = False
 
 'Sorting amounts highest to lowest
 Range(" ").Sort Key1:=_CellInTheSortingColumn_, Order1:=xlDescending, Header:=xlYes
