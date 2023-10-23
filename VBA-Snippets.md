@@ -115,7 +115,7 @@ ActiveWorkbook.SaveAs Environ("USERPROFILE") & "\Downloads\DTIT " & Format(Date,
 activesheet.visible=False
 
 'Hide a column
-Columns(1).hidden=True
+    Columns(1).hidden=True
 
 'Attaching excel file with email and writing that email
     Dim OlApp As Outlook.Application
