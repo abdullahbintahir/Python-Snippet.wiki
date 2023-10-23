@@ -17,7 +17,8 @@ df=df.sort_values(by=['_column name_'],ascending=False)
 Filtering values:
 
 #excluding a certain value
-``` df=df[df["_Column Name_"]!=("_Certain Value_")]
+```
+df=df[df["_Column Name_"]!=("_Certain Value_")]
 ```
 #including a list of values
 ``` 
