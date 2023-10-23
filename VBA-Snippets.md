@@ -3,14 +3,17 @@
         Application.DisplayAlerts = False
       ```
 'Sorting amounts highest to lowest
+```
 Range(" ").Sort Key1:=_CellInTheSortingColumn_, Order1:=xlDescending, Header:=xlYes
-
+```
 'Filtering in by single criteria
+```
 Range().AutoFilter Field:=_ColumnNumber_, Criteria1:="_Text/value_"
-
+```
 'Filtering in based on array
+```
 Range().AutoFilter Field:=_ColumnNumber_, Criteria1:=Array("Text1","Text2","Text3"), Operator:= xlFilterValues
-
+```
 'Deleting visible cells only except header
 Range().Offset(1, 0).SpecialCells(xlCellTypeVisible).EntireRow.Delete
 
