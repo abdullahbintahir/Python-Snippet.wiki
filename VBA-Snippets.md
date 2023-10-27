@@ -150,7 +150,7 @@ ActiveWorkbook.SaveAs Environ("USERPROFILE") & "\Downloads\DTIT " & Format(Date,
 activesheet.visible=False
 ```
 'Hide a column
-   ``` 
+``` 
  Columns(1).hidden=True
 ```
 'Attaching excel file with email and writing that email
@@ -176,7 +176,7 @@ activesheet.visible=False
 
     Set OlApp = Nothing
     Set ObjMail = Nothing
-
+```
 'Insert objects in Bulk and put them in the cell with the object name
 ```
 Sub Insert_Objects_In_Bulk()
