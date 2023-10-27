@@ -225,3 +225,28 @@ MsgBox ("Process Complete")
 
 End Sub
 ```
+
+'Merge differnet Excel files
+```
+Sub Merge_Data()
+
+    Application.ScreenUpdating = False
+    
+    MainFile = ActiveWorkbook.Name
+    Fls = Application.GetOpenFilename(, , , , True)
+    
+    For Each i In Fls
+        Range("A1").End(xlDown).Offset(1, 0).Select
+        Workbooks.Open i
+        TempFile = ActiveWorkbook.Name
+        Range("A1").CurrentRegion.Copy
+        Workbooks(MainFile).Activate
+        ActiveCell.PasteSpecial xlPasteAll
+        ActiveCell.EntireRow.Delete
+        Workbooks(TempFile).Close
+    Next i
+       
+    Application.ScreenUpdating = True
+
+End Sub
+```
