@@ -185,7 +185,7 @@ FilePaths = Application.GetOpenFilename(, , , , True)
 
 On Error Resume Next
 For Each FilePath In FilePaths
-    'Getting file name/label from file path
+    'Getting file name/label from file path- Needs to be in Downloads
     Downloads_Path_Len = Len(Environ("USERPROFILE") & "\Downloads\")
     Fixed_Elements_Length = Downloads_Path_Len + 4
     Variable_Elements_Length = Len(FilePath) - Fixed_Elements_Length
