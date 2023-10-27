@@ -202,3 +202,26 @@ For Each FilePath In FilePaths
     End If
     Next Cell
 Next FilePath
+```
+
+'Convert xls files to xlsx in bulk
+```
+Sub xlsToXlsx()
+
+Application.DisplayAlerts = False
+Fls = Application.GetOpenFilename(, , "Select xls files to convert", , True)
+
+
+For Each i In Fls
+    Set wb = Workbooks.Open(i)
+    Nme = Left(ActiveWorkbook.Name, Len(ActiveWorkbook.Name) - 4)
+    wb.SaveAs Nme & ".xlsx"
+    wb.Close
+    Kill i
+Next i
+
+Application.DisplayAlerts = True
+MsgBox ("Process Complete")
+
+End Sub
+```
