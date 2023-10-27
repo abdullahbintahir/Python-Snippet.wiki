@@ -250,3 +250,25 @@ Sub Merge_Data()
 
 End Sub
 ```
+
+'Renaming Excel files in bulk
+```
+Sub Renaming()
+
+Application.DisplayAlerts = False
+Fls = Application.GetOpenFilename(, , , , True)
+
+For Each i In Fls
+    Workbooks.Open (i)
+    Nme = ActiveWorkbook.Name
+    Mth = Left(Nme, 2)
+    Yr = Mid(Nme, 7, 4)
+    ActiveWorkbook.SaveAs Mth & "-" & Yr & ".xlsx"
+    ActiveWorkbook.Close
+    Kill i
+Next i
+
+Application.DisplayAlerts = True
+
+End Sub
+```
