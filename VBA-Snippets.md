@@ -177,3 +177,28 @@ activesheet.visible=False
     Set OlApp = Nothing
     Set ObjMail = Nothing
 
+'Insert objects in Bulk and put them in the cell with the object name
+```
+Sub Insert_Objects_In_Bulk()
+
+FilePaths = Application.GetOpenFilename(, , , , True)
+
+On Error Resume Next
+For Each FilePath In FilePaths
+    'Getting file name/label from file path
+    Downloads_Path_Len = Len(Environ("USERPROFILE") & "\Downloads\")
+    Fixed_Elements_Length = Downloads_Path_Len + 4
+    Variable_Elements_Length = Len(FilePath) - Fixed_Elements_Length
+    Label = Mid(FilePath, Downloads_Path_Len + 1, Variable_Elements_Length)
+
+    'Selecting cell where the object would be inserted and adding it
+    For Each Cell In Columns("K:K").Cells
+        If Label Like Cell.Value Then
+        Cell.Select
+        ActiveSheet.OLEObjects.Add(Filename:=FilePath, Link:=False, DisplayAsIcon:=True, IconFileName:="""C:\Program Files (x86)\Adobe\Acrobat DC\Acrobat\Acrobat.exe""", IconIndex:=0, IconLabel:=Label).Select
+        'Formatting Object
+        Selection.Height = 10.08
+        Selection.Width = 10.08
+    End If
+    Next Cell
+Next FilePath
