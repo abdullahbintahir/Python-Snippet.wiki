@@ -154,6 +154,7 @@ activesheet.visible=False
  Columns(1).hidden=True
 ```
 'Attaching excel file with email and writing that email
+```
     Dim OlApp As Outlook.Application
     Dim ObjMail As Outlook.MailItem
 
