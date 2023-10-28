@@ -16,7 +16,7 @@ Range().AutoFilter Field:=_ColumnNumber_, Criteria1:=Array("Text1","Text2","Text
 ```
 'Deleting visible cells only except header
 ```
-Range().Offset(1, 0).SpecialCells(xlCellTypeVisible).EntireRow.Delete
+Range("A1").CurrentRegion..Offset(1, 0).SpecialCells(xlCellTypeVisible).EntireRow.Delete
 ```
 'For each loop including breaking the loop
 ```
