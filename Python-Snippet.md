@@ -91,8 +91,8 @@ options = Options()
 options.add_experimental_option("detach", True)
 driver = webdriver.Edge(options=options)
 
-# Open Concur
-driver.get("https://eu1.concursolutions.com")
+# Open Google
+driver.get("https://google.com")
 ```
 
 
