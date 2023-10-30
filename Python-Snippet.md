@@ -82,6 +82,17 @@ Convert pandas dataframe to normal list
 ``` 
 df=df.values.tolist()
 ```
+Initializing web browser
+```
+from selenium import webdriver
+from selenium.webdriver.edge.options import Options
 
+options = Options()
+options.add_experimental_option("detach", True)
+driver = webdriver.Edge(options=options)
+
+# Open Concur
+driver.get("https://eu1.concursolutions.com")
+```
 
 
