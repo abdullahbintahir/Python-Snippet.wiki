@@ -274,3 +274,27 @@ Application.DisplayAlerts = True
 
 End Sub
 ```
+Creating a table
+```
+ActiveSheet.ListObjects.Add(xlSrcRange, Range("A1").CurrentRegion, , xlYes).Name = "Table1"
+```
+Selecting whole table
+```
+Range("Table1[#All]").Select
+```
+Selecting a specific column
+```
+Range("Table1[ColumnName]").Select
+```
+Selecting only the table's header
+```
+Range("Table1[[#Headers],[ColumnName]]").Select
+```
+Filtering a certain column in table
+```
+Range("Table1[#All]").AutoFilter Field:=n, Criteria1:= "whatever"
+```
+Removing banded rows from the table
+```
+ActiveSheet.ListObjects("Table1").ShowTableStyleRowStripes = False
+```
