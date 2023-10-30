@@ -86,6 +86,9 @@ Initializing web browser
 ```
 from selenium import webdriver
 from selenium.webdriver.edge.options import Options
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+import time
 
 options = Options()
 options.add_experimental_option("detach", True)
@@ -93,6 +96,13 @@ driver = webdriver.Edge(options=options)
 
 # Open Google
 driver.get("https://google.com")
+driver.maximize_window()
+time.sleep(5)
 ```
-
+finding elements, sending keys
+```
+element=driver.find_element(By.XPATH, '#username-input')
+element.send_keys("text")
+Next_Button.click()
+```
 
