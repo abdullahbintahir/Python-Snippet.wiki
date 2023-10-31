@@ -131,6 +131,8 @@ Sub Merge_Data()
 
 End Sub
 ```
+Renaming Excel files in bulk
+```
 Sub Renaming()
 
 Application.DisplayAlerts = False
