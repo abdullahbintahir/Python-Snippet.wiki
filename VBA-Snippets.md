@@ -302,3 +302,33 @@ Finding values with different requirements
 ```
 Rows(1).Find(What:="_TextORValue_", LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False, SearchDirection:=xlPrevious)
 ```
+Removing columns based on color
+```
+    Workbooks(MAcro_Workbook).Sheets("Deal Summary").Activate
+    For Each cell In Rows(1).Cells
+        If cell.Interior.Color <> RGB(146, 208, 80) Then
+            cell.EntireColumn.Delete
+        End If
+    Next cell
+```
+Adding Index Column
+```
+   For Each cell In Range("B2:B10000").Cells
+    If Not IsEmpty(cell.Value) Then
+        i = i + 1
+        cell.Offset(, -1).Value = i
+    End If
+    Next cell
+```
+Unwrap text
+```
+    Cells.WrapText = False
+```
+Making Font color black
+```
+    Rows(1).Font.ThemeColor = xlThemeColorLight1
+```
+Autofit columns
+```
+    Cells.EntireColumn.AutoFit
+```
