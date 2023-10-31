@@ -298,3 +298,7 @@ Removing banded rows from the table
 ```
 ActiveSheet.ListObjects("Table1").ShowTableStyleRowStripes = False
 ```
+Finding values with different requirements
+```
+Rows(1).Find(What:="_TextORValue_", LookIn:=xlValues, LookAt:=xlWhole, MatchCase:=False, SearchDirection:=xlPrevious)
+```
