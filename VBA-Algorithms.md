@@ -33,3 +33,121 @@ Application.ScreenUpdating = True
 
 End Sub
 ```
+
+Attaching excel file with email and writing that email
+```
+    Dim OlApp As Outlook.Application
+    Dim ObjMail As Outlook.MailItem
+
+    Set OlApp = Outlook.Application
+    Set ObjMail = OlApp.CreateItem(olMailItem)
+
+    With ObjMail
+        .Display
+        .To = "Email1;Email2,Email3,Email4"
+        .CC = "Email5;Email6"
+        .Subject = "DetectIT " & Format(Date, "MMMM DD YYYY")
+        .HTMLBody = "<div style='font:14 Verdana'>" _
+                    & "Hello" & "<br>" & "<br>" _
+                    & "I hope this email finds you well" & "<br>" _
+                    & "Regards" "<br>" & .HTMLBody
+        .Attachments.Add ActiveWorkbook.FullName
+
+    End With
+
+    Set OlApp = Nothing
+    Set ObjMail = Nothing
+```
+Insert objects in Bulk and put them in the cell with the object name
+```
+Sub Insert_Objects_In_Bulk()
+
+FilePaths = Application.GetOpenFilename(, , , , True)
+
+On Error Resume Next
+For Each FilePath In FilePaths
+    'Getting file name/label from file path
+    Downloads_Path_Len = Len(Environ("USERPROFILE") & "\Downloads\")
+    Fixed_Elements_Length = Downloads_Path_Len + 4
+    Variable_Elements_Length = Len(FilePath) - Fixed_Elements_Length
+    Label = Mid(FilePath, Downloads_Path_Len + 1, Variable_Elements_Length)
+
+    'Selecting cell where the object would be inserted and adding it
+    For Each Cell In Range("K1:K1000").Cells
+        If Cell.Value Like Label Then
+        Cell.Select
+        ActiveSheet.OLEObjects.Add(Filename:=FilePath, Link:=False, DisplayAsIcon:=True, IconFileName:="C:\Program Files (x86)\Adobe\Acrobat DC\Acrobat\Acrobat.exe", IconIndex:=0, IconLabel:=Label).Select
+        'Formatting Object
+        Selection.Height = 10.08
+        Selection.Width = 10.08
+    End If
+    Next Cell
+Next FilePath
+
+End Sub
+```
+Convert xls files to xlsx in bulk
+```
+Sub xlsToXlsx()
+
+Application.DisplayAlerts = False
+Fls = Application.GetOpenFilename(, , "Select xls files to convert", , True)
+
+
+For Each i In Fls
+    Set wb = Workbooks.Open(i)
+    Nme = Left(ActiveWorkbook.Name, Len(ActiveWorkbook.Name) - 4)
+    wb.SaveAs Nme & ".xlsx"
+    wb.Close
+    Kill i
+Next i
+
+Application.DisplayAlerts = True
+MsgBox ("Process Complete")
+
+End Sub
+```
+Merge different Excel files
+```
+Sub Merge_Data()
+
+    Application.ScreenUpdating = False
+    
+    MainFile = ActiveWorkbook.Name
+    Fls = Application.GetOpenFilename(, , , , True)
+    
+    For Each i In Fls
+        Range("A1").End(xlDown).Offset(1, 0).Select
+        Workbooks.Open i
+        TempFile = ActiveWorkbook.Name
+        Range("A1").CurrentRegion.Copy
+        Workbooks(MainFile).Activate
+        ActiveCell.PasteSpecial xlPasteAll
+        ActiveCell.EntireRow.Delete
+        Workbooks(TempFile).Close
+    Next i
+       
+    Application.ScreenUpdating = True
+
+End Sub
+```
+Sub Renaming()
+
+Application.DisplayAlerts = False
+Fls = Application.GetOpenFilename(, , , , True)
+
+For Each i In Fls
+    Workbooks.Open (i)
+    Nme = ActiveWorkbook.Name
+    Mth = Left(Nme, 2)
+    Yr = Mid(Nme, 7, 4)
+    ActiveWorkbook.SaveAs Mth & "-" & Yr & ".xlsx"
+    ActiveWorkbook.Close
+    Kill i
+Next i
+
+Application.DisplayAlerts = True
+
+End Sub
+```
+
