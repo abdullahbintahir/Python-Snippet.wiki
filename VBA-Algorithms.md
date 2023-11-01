@@ -152,4 +152,31 @@ Application.DisplayAlerts = True
 
 End Sub
 ```
+Clearing data from a range of sheets
+```
+For Each sht In ActiveWorkbook.Sheets(Array("Deal Summary", "Upcoming Activities", "Pricing Models - Strategy", "Admin - Issues", "PTO"))
+        sht.Cells.Clear
+Next sht
+```
+Copying multiple sheets from another file
+```
+    For Each sht In Array("Upcoming Activities", "Pricing Models - Strategy", "Admin - Issues", "PTO")
+        Workbooks(Input_Workbook).Sheets(sht).Activate
+        ActiveSheet.Cells.Copy
+        Workbooks(MAcro_Workbook).Sheets(sht).Activate
+        ActiveSheet.Cells.PasteSpecial
+    Next sht
+```
+Creating a log
+```
+    Sheets("Deal Summary").Range("A1").CurrentRegion.Offset(1).Copy
+    Sheets("Log").Activate
+    Range("A1048576").End(xlUp).Offset(1).PasteSpecial
+    
+    Starting_Row = Range("Z1048576").End(xlUp).Offset(1).Row
+    No_Of_Rows = Range("A1").End(xlDown).Row
+    Range("Z1048576").End(xlUp).Offset(1).Select
+    Selection.Value = Now
+    Selection.AutoFill Destination:=Range("Z" & Starting_Row, "Z" & No_Of_Rows), Type:=xlFillCopy
+```
 
