@@ -232,6 +232,12 @@ Disable update links prompt
 ```
 Application.AskToUpdateLinks = False
 ```
-
-
+Putting a Date and Time stamp
+```
+Selection.Value = Now
+```
+Fill down (copy)
+```
+Selection.AutoFill Destination:=Range("Z" & Starting_Row, "Z" & No_Of_Rows), Type:=xlFillCopy
+```
 
