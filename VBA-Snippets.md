@@ -44,10 +44,11 @@ Var_name = MsgBox("_QuestionText_", vbQuestion + vbYesNo + vbDefaultButton1, "_W
 ```
 Var_name = Application.GetOpenFilename(, , "_WindowName_",,True)
 ```
-'Copy Paste the range
+'Copy Paste the range as values + Formats
 ```
 Range().copy
 Range().PasteSpecial xlPasteValues
+Range().PasteSpecial xlPasteFormats
 Application.CutCopyMode = False
 ```
 'Open an existing workbook
