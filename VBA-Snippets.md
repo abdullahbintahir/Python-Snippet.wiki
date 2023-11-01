@@ -238,6 +238,6 @@ Selection.Value = Now
 ```
 Fill down (copy)
 ```
-Selection.AutoFill Destination:=Range("Z" & Starting_Row, "Z" & No_Of_Rows), Type:=xlFillCopy
+Selection.AutoFill Destination:=Range(), Type:=xlFillCopy
 ```
 
