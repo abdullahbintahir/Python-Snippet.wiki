@@ -211,3 +211,26 @@ Autofit columns
 ```
     Cells.EntireColumn.AutoFit
 ```
+Formatting column as Date
+```
+Rows(1).Find("Text").EntireColumn.NumberFormat = "m/d/yyyy"
+```
+Formatting entire column as currency
+```
+Rows(1).Find("Text").EntireColumn.Style = "Currency"
+```
+Formatting column as %
+```
+Rows(1).Find("Text").EntireColumn.Style = "Percent"
+```
+Remove decimals from a column
+```
+Rows(1).Find("Text").EntireColumn.NumberFormat = "_($* #,##0_);_($* (#,##0);_($* ""-""??_);_(@_)"
+```
+Disable update links prompt
+```
+Application.AskToUpdateLinks = False
+```
+
+
+
