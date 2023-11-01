@@ -4,7 +4,7 @@ Application.DisplayAlerts = False
 ```
 'Sorting amounts highest to lowest
 ```
-Range(" ").Sort Key1:=_CellInTheSortingColumn_, Order1:=xlDescending, Header:=xlYes
+Range("A1").CurrentRegion.Sort Key1:=Rows(1).Find("*TEXTHERE*"), Order1:=xlDescending, Header:=xlYes
 ```
 'Filtering in by single criteria
 ```
