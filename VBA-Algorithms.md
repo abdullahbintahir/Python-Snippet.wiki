@@ -160,12 +160,7 @@ Next sht
 ```
 Copying multiple sheets from another file
 ```
-    For Each sht In Array("Upcoming Activities", "Pricing Models - Strategy", "Admin - Issues", "PTO")
-        Workbooks(Input_Workbook).Sheets(sht).Activate
-        ActiveSheet.Cells.Copy
-        Workbooks(MAcro_Workbook).Sheets(sht).Activate
-        ActiveSheet.Cells.PasteSpecial
-    Next sht
+Workbooks(Input_Workbook).Sheets(Array("Sht1", "Sht2", "Sht3", "Sht4")).Copy After:=Workbooks(MAcro_Workbook).Sheets(4)
 ```
 Creating a log
 ```
