@@ -174,4 +174,24 @@ Creating a log
     Selection.Value = Now
     Selection.AutoFill Destination:=Range("Z" & Starting_Row, "Z" & No_Of_Rows), Type:=xlFillCopy
 ```
+Putting Progress Bar at the main sheet
+```
+    Range("C8").Font.Color = -16776961
+    Range("C8").Font.Bold = True
+    Range("C8").Font.Size = 20
+    Range("C8").Value = "Processing........."
+    Range("C9:F9").Borders(xlEdgeTop).LineStyle = xlContinuous
+    Range("C9:F9").Borders(xlEdgeBottom).LineStyle = xlContinuous
+    Range("C9").Borders(xlEdgeLeft).LineStyle = xlContinuous
+    Range("F9").Borders(xlEdgeRight).LineStyle = xlContinuous
+    Range("C9").Interior.Color = RGB(146, 208, 80)
+    Application.Wait Now + TimeValue("00:00:01")
+    Application.ScreenUpdating = False
 
+Updating status at various intervals
+    Application.ScreenUpdating = True
+    Sheets("Macro").Activate
+    Range("D9").Interior.Color = RGB(146, 208, 80)
+    Application.Wait Now + TimeValue("00:00:01")
+    Application.ScreenUpdating = False
+```
