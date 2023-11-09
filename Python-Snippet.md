@@ -111,7 +111,7 @@ df=df.drop(["Column A","Column B","Column C"],axis=1)
 ```
 Resetting index and starting from 1
 ```
-df=df.reset_index()
+df=df.reset_index(drop=true)
 df.index +=1
 ```
 
