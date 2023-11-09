@@ -4,7 +4,7 @@ df=pd.read_excel(_Path_,sheet_name="_Name_",skiprows=_n_)
 ```
 Writing excel file
 ``` 
-df.to_excel("_Path_", index=False)
+df.to_excel("_Path_",sheet_name="_name_", index=False)
 ```
 Creating pandas dataframe
 ``` 
