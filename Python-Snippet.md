@@ -1,6 +1,6 @@
 **Reading excel file**
 ```
-df=pd.read_excel(_Path_)
+df=pd.read_excel(_Path_,sheet_name="_Name_",skiprows=_n_)
 ```
 Writing excel file
 ``` 
@@ -104,5 +104,14 @@ finding elements, sending keys
 element=driver.find_element(By.XPATH, '#username-input')
 element.send_keys("text")
 Next_Button.click()
+```
+Dropping columns from df
+```
+df=df.drop(["Column A","Column B","Column C"],axis=1)
+```
+Resetting index and starting from 1
+```
+df=df.reset_index()
+df.index +=1
 ```
 
