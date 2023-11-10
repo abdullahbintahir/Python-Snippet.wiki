@@ -117,4 +117,9 @@ Resetting index and starting from 1
 df=df.reset_index(drop=true)
 df.index +=1
 ```
+Get users home directory
+```
+import os
+home_dir=os.path.expanduser("~")
+```
 
