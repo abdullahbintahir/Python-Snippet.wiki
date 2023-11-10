@@ -10,9 +10,12 @@ Creating pandas dataframe
 ``` 
 df=pd.DataFrame(_list_)
 ```
-Sorting Values
+Sorting values
 ``` 
+Multiple columns
 df=df.sort_values(by=['_column name_'],ascending=False)
+Single column
+df=df.sort_values('column name',ascending=False)
 ```
 Filtering values:
 ```
