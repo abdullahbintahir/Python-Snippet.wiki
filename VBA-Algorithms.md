@@ -180,10 +180,7 @@ Putting Progress Bar at the main sheet
     Range("C8").Font.Bold = True
     Range("C8").Font.Size = 20
     Range("C8").Value = "Processing........."
-    Range("C9:F9").Borders(xlEdgeTop).LineStyle = xlContinuous
-    Range("C9:F9").Borders(xlEdgeBottom).LineStyle = xlContinuous
-    Range("C9").Borders(xlEdgeLeft).LineStyle = xlContinuous
-    Range("F9").Borders(xlEdgeRight).LineStyle = xlContinuous
+    Range("C9:F9").Borders.LineStyle = xlContinuous
     Range("C9").Interior.Color = RGB(146, 208, 80)
     Application.Wait Now + TimeValue("00:00:01")
     Application.ScreenUpdating = False
