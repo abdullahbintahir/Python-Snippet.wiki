@@ -189,9 +189,9 @@ Putting Progress Bar at the main sheet
     Application.ScreenUpdating = False
 
 Updating status at various intervals
+    Sheets("").activate
     Application.ScreenUpdating = True
-    Sheets("Macro").Activate
-    Range("D9").Interior.Color = RGB(146, 208, 80)
+    Range("").Interior.Color = RGB(146, 208, 80)
     Application.Wait Now + TimeValue("00:00:01")
     Application.ScreenUpdating = False
 ```
