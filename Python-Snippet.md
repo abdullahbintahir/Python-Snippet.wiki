@@ -122,4 +122,12 @@ Get users home directory
 import os
 home_dir=os.path.expanduser("~")
 ```
-
+Writing different df to single excel file, different sheets
+```
+with pd.ExcelWriter("_Path_",engine='openpyxl') as writer:
+    df1.to_excel(writer,sheet_name="Deal Summary")
+    df2.to_excel(writer,sheet_name="Upcoming Activities",index=False)
+    df3.to_excel(writer,sheet_name="Pricing Models - Strategy",index=False)
+    df4.to_excel(writer,sheet_name="Admin - Issues",index=False)
+    df5.to_excel(writer,sheet_name="PTO",index=False)
+```
