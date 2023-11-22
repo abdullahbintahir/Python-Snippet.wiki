@@ -249,3 +249,31 @@ Range("C8").Font.Size = 20
 Application.Wait Now + TimeValue("00:00:02")
 Application.ScreenUpdating = False
 ```
+Trigger macro based on cell change
+```
+Private Sub Worksheet_Change(ByVal Target As Range)
+    
+        If Target.Address = "$C$4" Then
+           Actual Code
+        End If
+End Sub
+```
+Trigger Macro based on change in any cell in a range
+```  
+Private Sub Worksheet_Change(ByVal Target As Range)
+
+   If Not Intersect(Target, Range("B7:B30")) Is Nothing Then
+     Actual code
+   End If
+
+End Sub
+```
+Trigger Macro based on sheet activation
+```
+    If Sheets("Custom Request").Activate Then
+       Actual code  
+    End If
+
+End Sub
+```
+ 
