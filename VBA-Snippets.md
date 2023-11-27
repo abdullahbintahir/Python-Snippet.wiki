@@ -276,4 +276,15 @@ Trigger Macro based on sheet activation
 
 End Sub
 ```
- 
+ Formatting number as percentage and 2 decimal points
+```
+Format(number, "0.00%")
+```
+Format number in millions M and 2 decimal points
+```
+Format(number / 1000000, "#.00") & " M"
+```
+Put a line break in message box
+```
+MsgBox ("msg" & vbNewLine & "msg")
+```
