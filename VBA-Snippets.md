@@ -288,3 +288,13 @@ Put a line break in message box
 ```
 MsgBox ("msg" & vbNewLine & "msg")
 ```
+Count code run time
+```
+StartTime = Timer
+SecondsElapsed = Round(Timer - StartTime, 2)
+MsgBox "The code took " & SecondsElapsed & " seconds to run.", vbInformation
+```
+Remove conditional formatting
+```
+Range().FormatConditions.Delete
+```
