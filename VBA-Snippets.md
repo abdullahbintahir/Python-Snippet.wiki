@@ -303,4 +303,5 @@ Yes/No question/ mesgbox
 Ques = MsgBox("Are there any claims under review from yesterday?", vbQuestion + vbYesNo + vbDefaultButton1, "Deloitte.")
 If Ques = 6 Then
 Else
+End if
 ```
