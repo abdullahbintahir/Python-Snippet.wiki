@@ -50,7 +50,7 @@ Attaching excel file with email and writing that email
         .HTMLBody = "<div style='font:14 Verdana'>" _
                     & "Hello" & "<br>" & "<br>" _
                     & "I hope this email finds you well" & "<br>" _
-                    & "Regards" "<br>" & .HTMLBody
+                    & "Regards" & "<br>" & .HTMLBody
         .Attachments.Add ActiveWorkbook.FullName
 
     End With
