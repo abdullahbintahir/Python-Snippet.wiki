@@ -47,8 +47,8 @@ Var_name = Application.GetOpenFilename(, , "_WindowName_",,True)
 'Copy Paste the range as values + Formats
 ```
 Range().copy
-Range().PasteSpecial xlPasteValues
-Range().PasteSpecial xlPasteFormats
+Range().PasteSpecial xlPasteValues,Transpose:=True
+Range().PasteSpecial xlPasteFormats,Transpose:=True
 Application.CutCopyMode = False
 ```
 'Open an existing workbook
