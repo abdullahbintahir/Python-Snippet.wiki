@@ -114,9 +114,17 @@ Selection.Style = "Comma"
 ``` 
 Range().HorizontalAlignment = xlCenter
 ```
-'putting borders
+Putting all borders
 ``` 
 Range().Borders.LineStyle = xlContinuous
+```
+Putting top, bottom ,left, right borders
+```
+Range("C5").Select
+Selection.Borders(xlEdgeTop).LineStyle = xlContinuous
+Selection.Borders(xlEdgeBottom).LineStyle = xlContinuous
+Selection.Borders(xlEdgeLeft).LineStyle = xlContinuous
+Selection.Borders(xlEdgeRight).LineStyle = xlContinuous
 ```
 'Hiding gridlines
 ``` 
