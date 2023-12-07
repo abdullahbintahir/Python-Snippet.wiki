@@ -336,3 +336,10 @@ Private Sub UserForm_Initialize()
     Me.Top = Application.Top + (Application.Height - Me.Height) / 2
 End Sub
 ```
+Toggle calculation mode between auto or manual
+```
+Application.CalculateFull
+Application.Calculation = xlCalculationManual
+Application.Calculation = xlCalculationAutomatic
+Worksheets("Custom Request").Calculate
+```
