@@ -192,3 +192,88 @@ Updating status at various intervals
     Application.Wait Now + TimeValue("00:00:01")
     Application.ScreenUpdating = False
 ```
+Hide/unhide rows and columns based on cell value or range values
+```
+Private Sub Worksheet_Change(ByVal Target As Range)
+
+    Application.ScreenUpdating = False
+    Application.Calculation = xlCalculationManual
+
+'Making "custom activity name" rows visibile based on cell C4 value
+    n = Range("C4").Value + 6
+    
+        If Target.Address = "$C$4" Then
+            Rows("6:" & n).Hidden = False
+            Rows(n + 1 & ":31").Hidden = True
+        End If
+        
+        If Target.Address = "$C$4" Then
+            If Target.Value = 0 Then
+                Rows(6).Hidden = True
+                Rows("35:685").Hidden = True
+            End If
+        End If
+
+'Making "custom activity" further details rows visibile/ hidden based on each custom activity scope
+    'Visible
+    If Not Intersect(Target, Range("B7:B30")) Is Nothing Then
+        For Each cell In Target
+            If cell.Value = "Yes" Then
+                Activity_Name = cell.Offset(0, -1).Value
+                Rows("35:36").Hidden = False
+                For Each innercell In Range("C37:C684")
+                    If innercell.Value = Activity_Name Then
+                        innercell.EntireRow.Hidden = False
+                        If innercell.Offset(1).Value = "" Then
+                            innercell.Offset(1).EntireRow.Hidden = False
+                         End If
+                    End If
+                Next innercell
+                Rows(685).Hidden = False
+            End If
+        Next cell
+    End If
+
+    'Hide
+    If Not Intersect(Target, Range("B7:B30")) Is Nothing Then
+        For Each cell In Target
+            If cell.Value = "No" Then
+                Activity_Name = cell.Offset(0, -1).Value
+                For Each innercell In Range("C37:C684")
+                    If innercell.Value = Activity_Name Then
+                        innercell.EntireRow.Hidden = True
+                        If innercell.Offset(1).Value = "" Then
+                            innercell.Offset(1).EntireRow.Hidden = True
+                        End If
+                    End If
+                Next innercell
+            End If
+        Next cell
+    End If
+
+'Application.ScreenUpdating = True
+'Application.Calculation = xlCalculationAutomatic
+Worksheets("Custom Request").Calculate
+
+
+
+End Sub
+
+Private Sub Worksheet_Activate()
+
+'Making number of columns visible/ hidden based on years of contract duration
+    n = Sheets("DI - Project Details").Range("C21").Value + 5
+    
+    If Sheets("Custom Request").Activate Then
+        Range(Cells(1, 6), Cells(1, n)).EntireColumn.Hidden = False
+        Range(Cells(1, n + 1), Cells(1, 15)).EntireColumn.Hidden = True
+'Making transition column visible or hidden based on trasition requirement
+    If Sheets("DI - Project Details").Range("C25").Value = "No" Then
+        Columns(5).Hidden = False
+    Else
+     Columns(5).Hidden = True
+    End If
+    End If
+
+End Sub
+```
