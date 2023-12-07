@@ -109,7 +109,7 @@ End Sub
 ```
 Merge different Excel files
 ```
-Sub Merge_Data()
+Sub Merge_Data_One_Sheet()
 
     Application.ScreenUpdating = False
     
@@ -128,6 +128,30 @@ Sub Merge_Data()
     Next i
        
     Application.ScreenUpdating = True
+
+End Sub
+
+Sub Merge_Data_To_Each_Sheet()
+
+Application.AskToUpdateLinks = False
+Application.DisplayAlerts = False
+
+
+abc = Application.GetOpenFilename(, , , , True)
+Consolidated_File = ActiveWorkbook.Name
+
+For Each i In abc
+    Workbooks.Open i
+    ActiveSheet.ShowAllData
+    book_nme = ActiveWorkbook.Name
+    sht_nme = Left(book_nme, Len(book_nme) - 5)
+    Cells.Copy
+    Workbooks(Consolidated_File).Activate
+    Sheets.Add.Name = sht_nme
+    Range("A1").PasteSpecial
+    Workbooks(book_nme).Close
+Next i
+    
 
 End Sub
 ```
