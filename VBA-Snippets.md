@@ -318,3 +318,21 @@ Putting excel in manual calculation mode
 Application.Calculation=xlcaculationManual
 Application.Calculation=xlcaculationAutomatic
 ```
+Setting dimensions of USerform
+```
+Private Sub UserForm_Initialize()
+    ' Fixing Userform's Size
+    Me.Height = 200
+    Me.Width = 800
+    
+    ' Fixing Text Box size
+    TextBox1.Height = 200
+    TextBox1.Width = 788
+    TextBox1.Font.Size = 10
+    
+    ' Centering Userform on the primary screen
+    Me.StartUpPosition = 0
+    Me.Left = Application.Left + (Application.Width - Me.Width) / 2
+    Me.Top = Application.Top + (Application.Height - Me.Height) / 2
+End Sub
+```
