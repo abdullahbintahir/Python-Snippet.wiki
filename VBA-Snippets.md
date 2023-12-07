@@ -313,11 +313,6 @@ If Ques = 6 Then
 Else
 End if
 ```
-Putting excel in manual calculation mode
-```
-Application.Calculation=xlcaculationManual
-Application.Calculation=xlcaculationAutomatic
-```
 Setting dimensions of USerform
 ```
 Private Sub UserForm_Initialize()
