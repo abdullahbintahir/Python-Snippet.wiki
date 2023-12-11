@@ -6,6 +6,19 @@ Application.DisplayAlerts = False
 ```
 Range("A1").CurrentRegion.Sort Key1:=Rows(1).Find("*TEXTHERE*"), Order1:=xlDescending, Header:=xlYes
 ```
+Custom sort based on one specific criteria
+```
+    i = 1
+    For Each cell In Columns("I:I").Cells
+        If cell.Value = "Donations" Then
+            rw = cell.Row
+            i = i + 1
+            Rows(i).Insert
+            cell.EntireRow.Cut Destination:=Rows(i)
+            Rows(rw + 1).Delete
+        End If
+    Next cell
+```
 'Filtering in by single criteria
 ```
 Range().AutoFilter Field:=_ColumnNumber_, Criteria1:="_Text/value_"
