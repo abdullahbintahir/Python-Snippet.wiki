@@ -301,3 +301,18 @@ Private Sub Worksheet_Activate()
 
 End Sub
 ```
+Convert emails to hyperlinks
+```
+Sub ConvertEmailsToHyperlinks()
+    Dim cell As Range
+    
+    For Each cell In Range("D3:D250")
+        If InStr(1, cell.Value, "@") > 0 Then
+            ActiveSheet.Hyperlinks.Add _
+                Anchor:=cell, _
+                Address:="mailto:" & cell.Value, _
+                TextToDisplay:=cell.Value
+        End If
+    Next cell
+End Sub
+```
