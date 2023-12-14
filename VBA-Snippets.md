@@ -27,6 +27,10 @@ Range().AutoFilter Field:=_ColumnNumber_, Criteria1:="_Text/value_"
 ```
 Range().AutoFilter Field:=_ColumnNumber_, Criteria1:=Array("Text1","Text2","Text3"), Operator:= xlFilterValues
 ```
+Filtering out zeros and blanks (only 2 values allowed max
+```
+ActiveSheet.Range(Rng).AutoFilter Field:=Rows(4).Find("").Column, Criteria1:="<>0", Operator:=xlAnd, Criteria2:="<>"
+```
 'Deleting visible cells only except header
 ```
 Range("A1").CurrentRegion..Offset(1, 0).SpecialCells(xlCellTypeVisible).EntireRow.Delete
