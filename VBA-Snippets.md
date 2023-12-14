@@ -143,6 +143,10 @@ Selection.Borders(xlEdgeBottom).LineStyle = xlContinuous
 Selection.Borders(xlEdgeLeft).LineStyle = xlContinuous
 Selection.Borders(xlEdgeRight).LineStyle = xlContinuous
 ```
+Butting white borders
+```
+Range("").Borders(xlEdgeTop).ThemeColor = 1
+```
 'Hiding gridlines
 ``` 
 ActiveWindow.DisplayGridlines = False
@@ -354,4 +358,9 @@ Application.CalculateFull
 Application.Calculation = xlCalculationManual
 Application.Calculation = xlCalculationAutomatic
 Worksheets("Custom Request").Calculate
+```
+Changing Chart Source
+```
+ActiveSheet.ChartObjects("Chart 1").Activate
+ActiveChart.SetSourceData Source:=Range("A1:C" & rw)
 ```
