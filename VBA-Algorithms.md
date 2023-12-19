@@ -322,24 +322,30 @@ Unhides any hidden column
 execute the code only if filtering results in any value
 Adds additional data to the left of the pasted data
 ```
-Sub Merge_Data_One_Sheet_Specific_Columns()
+Sub Merge_AgingData()
 
 Application.DisplayAlerts = False
 Application.ScreenUpdating = False
 
-'Defining Ouput file object
+'Input all parameters
 Set Output_File = ActiveWorkbook.Sheets("Data- Aging")
+FirstColumnToFill = 3
+InputFile_MainSheet = "Concur Data Reconciliation"
+InputFile_HeaderRow = 9
+Filter_Column_name = "Aging"
+Filter_Column_Criteria = ">60"
+Copy_Column_Names = Array("Report Key", "Expense Type", "Transaction date", "Aging", "Approved Amount")
 
 'Clearing existing data
-Sheets("Data- Aging").Rows("2:1048576").Clear
+Output_File.Rows("2:1048576").Clear
 
 'Getting directory of all files to get input data from
 Fls = Application.GetOpenFilename(, , , , True)
 For Each fle In Fls
     Workbooks.Open fle
     Set input_file = ActiveWorkbook
-    Set input_file_MainSheet = ActiveWorkbook.Sheets("Concur Data Reconciliation")
-    Set input_file_HeaderRow = input_file_MainSheet.Rows(9)
+    Set input_file_MainSheet = ActiveWorkbook.Sheets(InputFile_MainSheet)
+    Set input_file_HeaderRow = input_file_MainSheet.Rows(InputFile_HeaderRow)
     input_file_MainSheet.Activate
     
     'Clearing existing filters (if any)
@@ -351,20 +357,20 @@ For Each fle In Fls
     input_file_MainSheet.Cells.EntireColumn.Hidden = False
     
     'Filtering
-    input_file_MainSheet.Range("A9").CurrentRegion.AutoFilter Field:=input_file_HeaderRow.Find("Aging").Column, Criteria1:=">60"
+    input_file_MainSheet.Range("A" & InputFile_HeaderRow).CurrentRegion.AutoFilter Field:=input_file_HeaderRow.Find(Filter_Column_name).Column, Criteria1:=Filter_Column_Criteria
     
     'Executing code only if filtering results in any value
-    Aging_Column = input_file_HeaderRow.Find("Aging").Column
-    For Each cell In Columns(Aging_Column).Cells
+    Filter_Column_Number = input_file_HeaderRow.Find(Filter_Column_name).Column
+    For Each cell In Columns(Filter_Column_Number).Cells
         If IsNumeric(cell.Value) And cell.Value > 60 Then
             'Copy Pasting columns
-            i = 3
-            For Each clm In Array("Report Key", "Expense Type", "Transaction date", "Aging", "Approved Amount")
+            i = FirstColumnToFill
+            For Each clm In Copy_Column_Names
                 input_file_MainSheet.Activate
                 input_file_HeaderRow.Find(clm).Select
                 Range(Selection, Selection.End(xlDown)).Copy
                 Delete_Row = Output_File.Cells(1048576, i).End(xlUp).Offset(1).Row
-                Output_File.Cells(1048576, i).End(xlUp).Offset(1).PasteSpecial xlPasteFormats
+                'Output_File.Cells(1048576, i).End(xlUp).Offset(1).PasteSpecial xlPasteFormats
                 Output_File.Cells(1048576, i).End(xlUp).Offset(1).PasteSpecial xlPasteValues
                 i = i + 1
             Next clm
@@ -395,4 +401,5 @@ Application.DisplayAlerts = True
 Application.ScreenUpdating = True
 
 End Sub
+
 ```
