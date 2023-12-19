@@ -316,3 +316,83 @@ Sub ConvertEmailsToHyperlinks()
     Next cell
 End Sub
 ```
+Copying selective columns from other excel files. 
+This code filters the columns in input file
+Unhides any hidden column
+execute the code only if filtering results in any value
+Adds additional data to the left of the pasted data
+```
+Sub Merge_Data_One_Sheet_Specific_Columns()
+
+Application.DisplayAlerts = False
+Application.ScreenUpdating = False
+
+'Defining Ouput file object
+Set Output_File = ActiveWorkbook.Sheets("Data- Aging")
+
+'Clearing existing data
+Sheets("Data- Aging").Rows("2:1048576").Clear
+
+'Getting directory of all files to get input data from
+Fls = Application.GetOpenFilename(, , , , True)
+For Each fle In Fls
+    Workbooks.Open fle
+    Set input_file = ActiveWorkbook
+    Set input_file_MainSheet = ActiveWorkbook.Sheets("Concur Data Reconciliation")
+    Set input_file_HeaderRow = input_file_MainSheet.Rows(9)
+    input_file_MainSheet.Activate
+    
+    'Clearing existing filters (if any)
+    On Error Resume Next
+    input_file_MainSheet.ShowAllData
+    On Error GoTo 0
+    
+    'Unhiding any hidden columns
+    input_file_MainSheet.Cells.EntireColumn.Hidden = False
+    
+    'Filtering
+    input_file_MainSheet.Range("A9").CurrentRegion.AutoFilter Field:=input_file_HeaderRow.Find("Aging").Column, Criteria1:=">60"
+    
+    'Executing code only if filtering results in any value
+    Aging_Column = input_file_HeaderRow.Find("Aging").Column
+    For Each cell In Columns(Aging_Column).Cells
+        If IsNumeric(cell.Value) And cell.Value > 60 Then
+            'Copy Pasting columns
+            i = 3
+            For Each clm In Array("Report Key", "Expense Type", "Transaction date", "Aging", "Approved Amount")
+                input_file_MainSheet.Activate
+                input_file_HeaderRow.Find(clm).Select
+                Range(Selection, Selection.End(xlDown)).Copy
+                Delete_Row = Output_File.Cells(1048576, i).End(xlUp).Offset(1).Row
+                Output_File.Cells(1048576, i).End(xlUp).Offset(1).PasteSpecial xlPasteFormats
+                Output_File.Cells(1048576, i).End(xlUp).Offset(1).PasteSpecial xlPasteValues
+                i = i + 1
+            Next clm
+
+            'Deleting copied header row
+            Output_File.Rows(Delete_Row).Delete
+
+            'Copying Partner Name
+            Output_File.Activate
+            Output_File.Range("A1048576").End(xlUp).Offset(1).Select
+            Start_Cell = Selection.Address
+            End_Cell = "A" & Application.WorksheetFunction.CountA(Columns("C:C"))
+            Output_File.Range(Start_Cell, End_Cell).Value = input_file_MainSheet.Range("B3").Value
+
+            'Copying EA Name
+            Output_File.Range("B1048576").End(xlUp).Offset(1).Select
+            Start_Cell = Selection.Address
+            End_Cell = "B" & Application.WorksheetFunction.CountA(Columns("C:C"))
+            Output_File.Range(Start_Cell, End_Cell).Value = input_file_MainSheet.Range("B7").Value
+            Exit For
+        End If
+    Next cell
+    'Closing Workbook
+    input_file.Close
+Next fle
+    
+Application.DisplayAlerts = True
+Application.ScreenUpdating = True
+
+End Sub
+```
