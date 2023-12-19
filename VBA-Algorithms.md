@@ -322,19 +322,19 @@ Unhides any hidden column
 execute the code only if filtering results in any value
 Adds additional data to the left of the pasted data
 ```
-Sub Merge_AgingData()
+Sub Merge_IncorrectCoding()
 
 Application.DisplayAlerts = False
 Application.ScreenUpdating = False
 
 'Input all parameters
-Set Output_File = ActiveWorkbook.Sheets("Data- Aging")
+Set Output_File = ActiveWorkbook.Sheets("Data- Incorrect Coding")
 FirstColumnToFill = 3
 InputFile_MainSheet = "Concur Data Reconciliation"
 InputFile_HeaderRow = 9
-Filter_Column_name = "Aging"
-Filter_Column_Criteria = ">60"
-Copy_Column_Names = Array("Report Key", "Expense Type", "Transaction date", "Aging", "Approved Amount")
+Filter_Column_name = "Notes"
+Filter_Column_Criteria = Array("Incorrect expense type", "Incorrect Coding")
+Copy_Column_Names = Array("Report Key", "Expense Type", "Approved Amount")
 
 'Clearing existing data
 Output_File.Rows("2:1048576").Clear
@@ -356,13 +356,16 @@ For Each fle In Fls
     'Unhiding any hidden columns
     input_file_MainSheet.Cells.EntireColumn.Hidden = False
     
+    'Measing data dimensions
+    Filter_Column_Number = input_file_HeaderRow.Find(Filter_Column_name).Column
+    max_rows = Range("A1048576").End(xlUp).Row
+    
     'Filtering
-    input_file_MainSheet.Range("A" & InputFile_HeaderRow).CurrentRegion.AutoFilter Field:=input_file_HeaderRow.Find(Filter_Column_name).Column, Criteria1:=Filter_Column_Criteria
+    input_file_MainSheet.Range("A" & InputFile_HeaderRow).CurrentRegion.AutoFilter Field:=input_file_HeaderRow.Find(Filter_Column_name).Column, Criteria1:=Filter_Column_Criteria, Operator:=xlFilterValues
     
     'Executing code only if filtering results in any value
-    Filter_Column_Number = input_file_HeaderRow.Find(Filter_Column_name).Column
-    For Each cell In Columns(Filter_Column_Number).Cells
-        If IsNumeric(cell.Value) And cell.Value > 60 Then
+    For Each cell In Range(Cells(InputFile_HeaderRow + 1, Filter_Column_Number), Cells(max_rows, Filter_Column_Number))
+        If cell.EntireRow.Hidden = False Then
             'Copy Pasting columns
             i = FirstColumnToFill
             For Each clm In Copy_Column_Names
@@ -401,5 +404,4 @@ Application.DisplayAlerts = True
 Application.ScreenUpdating = True
 
 End Sub
-
 ```
