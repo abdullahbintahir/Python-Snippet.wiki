@@ -1,4 +1,4 @@
-
+``
 Sub DownloadAttachmentsFromSelectedEmails()
     Dim selectedItems As Selection
     Dim mailItem As Object
@@ -20,4 +20,4 @@ Sub DownloadAttachmentsFromSelectedEmails()
         Next attachment
     Next mailItem
 End Sub
-
+``
