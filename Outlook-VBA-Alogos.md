@@ -1,3 +1,4 @@
+Save attachments of the selected emails
 ``
 Sub DownloadAttachmentsFromSelectedEmails()
     Dim selectedItems As Selection
