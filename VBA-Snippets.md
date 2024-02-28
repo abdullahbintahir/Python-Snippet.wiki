@@ -364,3 +364,8 @@ Changing Chart Source
 ActiveSheet.ChartObjects("Chart 1").Activate
 ActiveChart.SetSourceData Source:=Range("A1:C" & rw)
 ```
+Protect/ Unprotect Sheet
+```
+ActiveSheet.Unprotect Password:="YourPassword"
+ActiveSheet.Protect Password:="YourPassword"
+```
