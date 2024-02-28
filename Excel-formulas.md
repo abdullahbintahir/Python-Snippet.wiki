@@ -11,3 +11,7 @@ Hierarchy Control
 ```
 =LET(Amount,$H:$H,Approver_Designation,$F:$F,Submitter_Designation,$D:$D,IF(@Approver_Designation="(blank)","",IF(AND(OR(@Submitter_Designation={"Equity Partner","Income & Associate Partner"}),OR(@Approver_Designation={"Equity Partner","Income & Associate Partner","Ghost Account"})),"",IF(AND(@Submitter_Designation="Director",OR(@Approver_Designation={"Equity Partner","Income & Associate Partner","Ghost Account"})),"",IF(AND(OR(@Submitter_Designation={"Senior Manager","Senior Advisor"}),OR(@Approver_Designation={"Equity Partner","Income & Associate Partner","Director","Ghost Account"})),"",IF(AND(@Submitter_Designation="Manager",OR(@Approver_Designation={"Equity Partner","Income & Associate Partner","Director","Senior Manager","Ghost Account"})),"",IF(AND(OR(@Submitter_Designation={"Senior Advisor","Analyst","Senior","Consultant","Assistant Manager","Staff"}),OR(@Approver_Designation={"Equity Partner","Income & Associate Partner","Director","Senior Manager","Senior Advisor","Manager","Ghost Account"})),"","Hierarchy Issue")))))))
 ```
+Count number of instances of a word in a cell
+```
+=(LEN(D2)-LEN(SUBSTITUTE(D2,"Addendum","")))/LEN("Addendum")
+```
