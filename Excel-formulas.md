@@ -15,3 +15,7 @@ Count number of instances of a word in a cell
 ```
 =(LEN(D2)-LEN(SUBSTITUTE(D2,"Addendum","")))/LEN("Addendum")
 ```
+Categorization/ search a list of values in a string
+```
+=INDEX('Category Lookup'!B:B, MATCH(1, --ISNUMBER(SEARCH('Category Lookup'!A:A, L2)), 0))
+```
