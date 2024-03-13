@@ -19,3 +19,7 @@ Categorization/ search a list of values in a string
 ```
 =INDEX('Category Lookup'!B:B, MATCH(1, --ISNUMBER(SEARCH('Category Lookup'!A:A, L2)), 0))
 ```
+Count number of people who are duplicates
+```
+=SUMPRODUCT((COUNTIF($B$2:$B$100, $B$2:$B$100)>1)/COUNTIF($B$2:$B$100, $B$2:$B$100&""))
+```
