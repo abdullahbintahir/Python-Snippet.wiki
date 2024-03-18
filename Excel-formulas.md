@@ -23,3 +23,18 @@ Count number of people who are duplicates
 ```
 =SUMPRODUCT((COUNTIF($B$2:$B$100, $B$2:$B$100)>1)/COUNTIF($B$2:$B$100, $B$2:$B$100&""))
 ```
+Brackets
+```
+=LET(ApprovedAmount,SUMIFS(N:N,J:J,J2),
+IF(AND(ApprovedAmount>=0,ApprovedAmount<=100),"$0-$100",
+IF(AND(ApprovedAmount>=100,ApprovedAmount<=500),"$100-$500",
+IF(AND(ApprovedAmount>=500,ApprovedAmount<=1000),"$500-$1000",
+IF(AND(ApprovedAmount>=1000,ApprovedAmount<=1500),"$1000-$1500",
+IF(AND(ApprovedAmount>=1500,ApprovedAmount<=2000),"$1500-$2000",
+IF(AND(ApprovedAmount>=2000,ApprovedAmount<=3000),"$2000-$3000",
+IF(AND(ApprovedAmount>=3000,ApprovedAmount<=4000),"$3000-$4000",
+IF(AND(ApprovedAmount>=4000,ApprovedAmount<=5000),"$4000-$5000",
+IF(AND(ApprovedAmount>=5000,ApprovedAmount<=10000),"$5000-$10,000",
+IF(ApprovedAmount<0,"<$0")
+))))))))))
+```
