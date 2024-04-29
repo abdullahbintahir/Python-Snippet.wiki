@@ -475,3 +475,18 @@ Sub GoToConcur()
     targetWindow = "DTIT - IBM Cognos Viewer - Profile 1 - Microsoft Edge"
     driver.Wait (20000)
 ```
+Merge Same Cells
+```
+Sub mergeSameCells()
+
+Application.DisplayAlerts = False
+
+For Each cell In Range("A2:A2144")
+    If cell.Value = cell.Offset(1).Value Then
+        Range(cell, cell.Offset(1)).merge
+    End If
+Next cell
+
+Application.DisplayAlerts = True
+End Sub
+```
