@@ -405,3 +405,17 @@ Application.ScreenUpdating = True
 
 End Sub
 ```
+Find certain keyword in a specifc sheet for a range of workbooks
+```
+Sub Find_Keyword_In_Sheets()
+    
+    Fls = Application.GetOpenFilename(, , , , True)
+    
+    For Each i In Fls
+        Set Temp_Workbook = Workbooks.Open(i)
+        Temp_Workbook.Sheets("DetectIT").Rows(5).Find("Auditor").Copy
+        Temp_Workbook.Close
+    Next i
+       
+End Sub
+```
