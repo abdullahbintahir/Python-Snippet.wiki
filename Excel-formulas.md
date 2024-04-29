@@ -15,7 +15,8 @@ IF(AND(OR(@Submitter_Designation={"Senior Advisor","Analyst","Senior","Consultan
 Approval Threshold
 ```
 =LET(Amount,$H:$H,Approver_Designation,$F:$F,Submitter_Designation,$D:$D,
-IF(AND(@Amount>500000,OR(@Approver_Designation={"Equity Partner","Income & Associate Partner"})), "Threshold Issue", IF(AND(@Amount>100000,@Approver_Designation="Director"), "Threshold Issue", 
+IF(AND(@Amount>500000,OR(@Approver_Designation={"Equity Partner","Income & Associate Partner"})), "Threshold Issue",
+IF(AND(@Amount>100000,@Approver_Designation="Director"), "Threshold Issue", 
 IF(AND(@Amount>20000,OR(@Approver_Designation={"Senior Manager","Senior Advisor"})), "Threshold Issue", IF(AND(@Amount>1000,@Approver_Designation="Manager"), "Threshold Issue", "")))))
 ```
 Hierarchy Control
