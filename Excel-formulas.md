@@ -38,3 +38,7 @@ IF(AND(ApprovedAmount>=5000,ApprovedAmount<=10000),"$5000-$10,000",
 IF(ApprovedAmount<0,"<$0")
 ))))))))))
 ```
+Unique & Sorted List from paragraphs
+```
+=UNIQUE(SORT(TOCOL(TRIM(TEXTSPLIT(TEXTJOIN("*",,F3:F8),"; ","*")))))
+```
