@@ -419,3 +419,59 @@ Sub Find_Keyword_In_Sheets()
        
 End Sub
 ```
+Selenium Basic Web automation
+```
+Sub GoToConcur()
+
+    Dim driver As New WebDriver
+    Dim iframe As Object
+    
+    downloadPath = "C:\Users\moxtahir\Downloads\"
+    
+    
+
+    'Opening Edge browser and the main website
+    driver.Start "edge", "C:\Users\moxtahir\AppData\Local\SeleniumBasic\edgedriver.exe"
+    driver.Get ("https://eu1.concursolutions.com/")
+    driver.AddAdditionalCapability "ms:edgeOptions", "{""prefs"":{""download.default_directory"":""" & downloadPath & """}}"
+    driver.Window.Maximize
+ 
+    
+    'Logging in
+    driver.FindElementByCss("#username-input").SendKeys ("moxtahir@deloitte.ca")
+    driver.FindElementById("btnSubmit").Click
+    driver.FindElementByXPath("//body[1]/div[2]/div[1]/div[1]/div[1]/div[1]/div[1]/section[1]/div[1]/div[1]/div[2]/div[1]/div[1]/button[1]").Click
+    
+    'Going to Cognos
+    driver.FindElementByXPath("//body[1]/otsitewarning[1]/div[1]/div[1]/div[2]/div[1]/div[1]/nav[1]/ul[1]/li[5]/span[1]").Click
+    driver.FindElementByXPath("//body[1]/otsitewarning[1]/div[1]/div[1]/div[2]/div[1]/div[1]/nav[1]/ul[1]/li[5]/ul[1]/li[1]/a[1]/span[1]").Click
+    driver.SwitchToNextWindow
+    driver.Wait (1000)
+
+    'Opening DetectIT report
+    driver.FindElementByXPath("//body[1]/div[2]/div[2]/div[3]/div[1]/div[1]/div[4]/span[1]/button[1]").Click
+    driver.FindElementByXPath("//body[1]/div[2]/div[2]/div[3]/div[2]/div[1]/div[4]/div[1]/div[3]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/div[1]/div[1]").Click
+    driver.FindElementByXPath("//body[1]/div[2]/div[2]/div[3]/div[2]/div[1]/div[4]/div[1]/div[3]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/div[1]/div[1]").Click
+    driver.FindElementByXPath("//body[1]/div[2]/div[2]/div[3]/div[2]/div[1]/div[4]/div[1]/div[3]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[3]/td[2]/div[1]/div[1]").Click
+    driver.FindElementByXPath("//body[1]/div[2]/div[2]/div[3]/div[2]/div[1]/div[4]/div[1]/div[1]/div[1]/div[1]/div[3]/div[3]/button[1]").Click
+    driver.Wait (1000)
+    driver.FindElementByXPath("//body[1 ]/div[2]/div[2]/div[3]/div[2]/div[1]/div[6]/div[1]/div[4]/div[1]/div[2]/span[1]/div[3]/div[1]/div[1]/div[1]/div[1]/input[1]").SendKeys ("DTIT")
+    driver.FindElementByXPath("//body[1]/div[2]/div[2]/div[3]/div[2]/div[1]/div[4]/div[1]/div[3]/div[1]/div[1]/div[1]/table[1]/tbody[1]/tr[1]/td[2]/div[1]/div[1]").Click
+    driver.Wait (2000)
+
+    'Sending date parameters and running report
+    driver.SwitchToFrame ("iFFEB60CB87E74D00A63B32BCC3C8B084")
+    driver.FindElementByXPath("//body[1]/form[1]/table[1]/tbody[1]/tr[2]/td[1]/div[1]/div[1]/table[1]/tbody[1]/tr[2]/td[1]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[2]/table[1]/tbody[1]/tr[1]/td[1]/input[1]").Clear
+    driver.FindElementByXPath("//body[1]/form[1]/table[1]/tbody[1]/tr[2]/td[1]/div[1]/div[1]/table[1]/tbody[1]/tr[2]/td[1]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/div[1]/table[1]/tbody[1]/tr[2]/td[2]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/table[1]/tbody[1]/tr[2]/td[1]/table[1]/tbody[1]/tr[1]/td[2]/table[1]/tbody[1]/tr[1]/td[1]/input[1]").SendKeys (Date - 365)
+    driver.FindElementByXPath("//body[1]/form[1]/table[1]/tbody[1]/tr[2]/td[1]/div[1]/div[1]/table[1]/tbody[1]/tr[2]/td[1]/div[1]/table[1]/tbody[1]/tr[1]/td[1]/div[1]/table[1]/tbody[1]/tr[4]/td[2]/div[2]/button[1]").Click
+    driver.Wait (20000)
+    driver.SwitchToDefaultContent
+
+    'Downloading report
+    driver.FindElementByXPath("//body[1]/div[2]/div[3]/div[1]/div[1]/div[4]/button[1]").Click
+    driver.FindElementByXPath("//*[@aria-label='Run Excel data']").Click
+    driver.Wait (5000)
+    driver.SwitchToNextWindow
+    targetWindow = "DTIT - IBM Cognos Viewer - Profile 1 - Microsoft Edge"
+    driver.Wait (20000)
+```
