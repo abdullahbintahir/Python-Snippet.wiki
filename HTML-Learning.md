@@ -14,8 +14,8 @@ HTML Elements:
 <li> List Item1 </li>
 <li> List Item2 </li>
 </ol>
-
-<dl> Definition List </dl>
-	<dt> Definition Term or Header </dt>
-        <dd> Definition Description, Explanation </dd>
+**Definition List**
+<dl>
+ <dt> Definition Term or Header </dt>
+ <dd> Definition Description, Explanation </dd>
 ```
