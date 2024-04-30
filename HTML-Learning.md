@@ -6,13 +6,13 @@ HTML Elements:
 <b> Bold </b>, or <strong> Importance, seriousness, urgency </strong>
 **Unordered/ unnumbered List**
 <ul>
-<li> List Item1 </li>
-<li> List Item2 </li>
+ <li> List Item1 </li>
+ <li> List Item2 </li>
 </ul>
 **Ordered/ numbered List**
 <ol>
-<li> List Item1 </li>
-<li> List Item2 </li>
+ <li> List Item1 </li>
+ <li> List Item2 </li>
 </ol>
 **Definition List**
 <dl>
