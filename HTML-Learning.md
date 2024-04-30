@@ -18,4 +18,5 @@ HTML Elements:
 <dl>
  <dt> Definition Term or Header </dt>
  <dd> Definition Description, Explanation </dd>
+</dl>
 ```
