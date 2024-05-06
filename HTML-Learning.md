@@ -76,4 +76,7 @@ Small text i.e. Copyright at the bottom
 ```
 <small> </small>
 ```
-
+To put a horizontal (rule) line
+```
+<hr>
+```
