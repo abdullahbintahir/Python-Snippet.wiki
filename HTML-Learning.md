@@ -97,4 +97,17 @@ HTML tag's universal attributes
 13. `title`: Specifies extra information about an element, often shown as a tooltip text.
 14. `translate`: Specifies whether the content of an element should be translated or not.
 ```
-
+Commenting in HTML
+```
+<!-- Text Here -->
+```
+Entities in HTML
+```
+&nbsp;
+&gt;
+&lt;
+&amp;
+&copy;
+&trade;
+&star;
+```
