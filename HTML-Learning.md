@@ -80,3 +80,21 @@ To put a horizontal (rule) line
 ```
 <hr>
 ```
+HTML tag's universal attributes
+```
+1. `accesskey`: Specifies a shortcut key to activate/focus an element.
+2. `class`: Specifies one or more class names for an element.
+3. `contenteditable`: Specifies whether the content of an element is editable or not.
+4. `data-*`: Used to store custom data private to the page or application.
+5. `dir`: Specifies the text direction for the content in an element.
+6. `draggable`: Specifies whether an element is draggable or not.
+7. `hidden`: Specifies that an element is not yet, or is no longer, relevant.
+8. `id`: Specifies a unique id for an element.
+9. `lang`: Specifies the language of the element's content.
+10. `spellcheck`: Specifies whether the element is to have its spelling and grammar checked or not.
+11. `style`: Specifies inline CSS style for an element.
+12. `tabindex`: Specifies the tabbing order of an element.
+13. `title`: Specifies extra information about an element, often shown as a tooltip text.
+14. `translate`: Specifies whether the content of an element should be translated or not.
+```
+
