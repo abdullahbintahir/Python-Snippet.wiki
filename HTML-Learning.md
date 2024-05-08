@@ -111,3 +111,7 @@ Entities in HTML
 &trade;
 &star;
 ```
+Hyperlinking in HTML
+```
+<a href="www.google.com">Click This Link</a>
+```
