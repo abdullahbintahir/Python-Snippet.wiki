@@ -369,3 +369,10 @@ Protect/ Unprotect Sheet
 ActiveSheet.Unprotect Password:="YourPassword"
 ActiveSheet.Protect Password:="YourPassword"
 ```
+Display options in Excel
+```
+ActiveWindow.DisplayHeadings = False
+Application.DisplayFormulaBar = False
+Application.DisplayFullScreen = True
+CommandBars.ExecuteMso "HideRibbon"
+```
