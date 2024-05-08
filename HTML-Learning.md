@@ -111,7 +111,7 @@ Entities in HTML
 &trade;
 &star;
 ```
-Hyperlinking in HTML
+Hyperlinking in HTML- Use "anchor" element
 ```
 <a href="www.google.com">Click This Link</a>
 ```
