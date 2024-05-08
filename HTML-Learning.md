@@ -101,7 +101,7 @@ Commenting in HTML
 ```
 <!-- Text Here -->
 ```
-Entities in HTML
+Entities/Special Characters in HTML
 ```
 &nbsp;
 &gt;
