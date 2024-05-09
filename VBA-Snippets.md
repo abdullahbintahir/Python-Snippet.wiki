@@ -292,7 +292,7 @@ Trigger Macro based on change in any cell in a range
 Private Sub Worksheet_Change(ByVal Target As Range)
 
    If Not Intersect(Target, Range("B7:B30")) Is Nothing Then
-     Actual code
+     For Each cell In Target
    End If
 
 End Sub
