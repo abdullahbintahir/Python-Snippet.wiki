@@ -376,3 +376,10 @@ Application.DisplayFormulaBar = False
 Application.DisplayFullScreen = True
 CommandBars.ExecuteMso "HideRibbon"
 ```
+VBA Errors
+```
+Subscript out of range ---object not found
+Select method of worksheet class failed ---syntax has ".Select" which is an issue
+object variable/ with block variable not set---variable not found
+Type mismatch error---->trying to perform operation on different variable type i.e. dividing string by integer
+```
