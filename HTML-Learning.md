@@ -115,3 +115,7 @@ Hyperlinking in HTML- Use "anchor" element
 ```
 <a href="www.google.com">Click This Link</a>
 ```
+Image element
+```
+<img src="url" alt="description" width="width_value" height="height_value" title="tooltip_text">
+```
