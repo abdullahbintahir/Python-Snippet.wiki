@@ -119,3 +119,22 @@ Image element
 ```
 <img src="url" alt="description" width="width_value" height="height_value" title="tooltip_text">
 ```
+Adding caption to a figure
+
+```
+<figure>
+  <img src="image.jpg" alt="A descriptive alt text">
+  <figcaption>This is the caption for the image.</figcaption>
+</figure>
+```
+Image element with different sources based on screen size and caption
+```
+<figure>
+  <picture>
+    <source srcset="image-large.jpg" media="(min-width: 800px)">
+    <source srcset="image-medium.jpg" media="(min-width: 500px)">
+    <img src="image-small.jpg" alt="A descriptive alt text">
+  </picture>
+  <figcaption>This is the caption for the image.</figcaption>
+</figure>
+```
