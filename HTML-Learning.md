@@ -138,3 +138,10 @@ Image element with different sources based on screen size and caption
   <figcaption>This is the caption for the image.</figcaption>
 </figure>
 ```
+Table
+```
+‹table class="styled">
+<tr> <th> Name </th> <th> Phone </th> </tr> <tr> <td> Bill LaVarre </td> <td> 555-2987 </td> </tr>
+<tr> <td> Waymon LaVarre </td> <td> 555-4673 </td> </tr>
+</table>
+```
