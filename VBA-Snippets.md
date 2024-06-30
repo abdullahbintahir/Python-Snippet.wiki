@@ -384,3 +384,31 @@ Select method of worksheet class failed ---syntax has ".Select" which is an issu
 object variable/ with block variable not set---variable not found
 Type mismatch error---->trying to perform operation on different variable type i.e. dividing string by integer
 ```
+Creating Outlook email
+```
+Dim DataObj As MSForms.DataObject
+    Set DataObj = New MSForms.DataObject
+    DataObj.GetFromClipboard
+
+    Dim OlApp As Outlook.Application
+    Dim ObjMail As Outlook.MailItem
+    Set OlApp = Outlook.Application
+    Set ObjMail = OlApp.CreateItem(olMailItem)
+
+    With ObjMail
+        .Display
+        .To = "group.faimumta@cisco.com"
+        .CC = "adiberar@cisco.com;respatel@cisco.com;molchen@cisco.com;mbahhage@cisco.com;fabgarci@cisco.com;brakas@cisco.com;akhnaray@cisco.com;kedouard@cisco.com"
+        .Subject = "Canada CX Renewals - Services | Actuals Bookings Report | " & Format(Date, "M.DD.YYYY ") & Quarter & "'" & FY
+        .HTMLBody = "<div style='font:11 Calibri'>" _
+                    & "Team," & "<br><br>" _
+                    & "Please find below the link to the " & "<b>" & Quarter & FY & "</b>" & " Actuals/Bookings report as of today." & "<br><br>" _
+                    & "Link--> <a href='https://cisco.sharepoint.com/sites/OneSiteCanadaRenewals/Shared%20Documents/Forms/AllItems.aspx?ga=1&id=%2Fsites%2FOneSiteCanadaRenewals%2FShared%20Documents%2FFinance%2FActuals&viewid=9e1b32c4%2D5269%2D4c8e%2D86f4%2D5d24789b77b0'>Actuals</a>" & "<br>" _
+                    & ObjMail.GetInspector.WordEditor.Application.Selection.Paste _
+                    & .HTMLBody
+        '.Attachments.Add ActiveWorkbook.FullName
+    End With
+    
+    Set OlApp = Nothing
+    Set ObjMail = Nothing
+```
