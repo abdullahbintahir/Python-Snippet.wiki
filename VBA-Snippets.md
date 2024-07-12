@@ -412,3 +412,47 @@ Dim DataObj As MSForms.DataObject
     Set OlApp = Nothing
     Set ObjMail = Nothing
 ```
+'Moving previous Excel file to 'Previous' folder
+```
+    'Set the source and destination folders
+    sourceFolder = "C:\Users\abtahir\OneDrive - Cisco\SFDC\"
+    destinationFolder = "C:\Users\abtahir\OneDrive - Cisco\SFDC\New Version Funnel\"
+    
+    'Create a FileSystemObject
+    Set FSO = CreateObject("Scripting.FileSystemObject")
+    
+'    ' Check if destination folder exists, if not, create it
+'    If Not FSO.FolderExists(destinationFolder) Then
+'        FSO.CreateFolder (destinationFolder)
+'    End If
+    
+    ' Get the first file in the source folder
+    Filename = Dir(sourceFolder & "*.xlsx")
+    MsgBox (Filename)
+    
+    ' Loop through all the Excel files in the source folder
+    Do While Filename <> ""
+        ' Move the file to the destination folder
+        FSO.MoveFile sourceFolder & Filename, destinationFolder & Filename
+        ' Get the next file
+        Filename = Dir
+    Loop
+```
+Import data column by column
+```
+'Determining data dimensions
+    LastRow = InputWorkbook.Sheets(1).Range("A1048576").End(xlUp).Row
+    
+    'Main Loop
+    For Each Field In MainWorksheet.Range("A1:" & MainWorksheet.Range("A1").End(xlToRight).Address)
+        Set FoundCell = InputWorkbook.Sheets(1).Rows(1).Find(Field.Value)
+        If Not FoundCell Is Nothing Then
+            Clm = FoundCell.Column
+            InputWorkbook.Sheets(1).Range(InputWorkbook.Sheets(1).Cells(2, Clm), InputWorkbook.Sheets(1).Cells(LastRow, Clm)).Copy
+            MainWorksheet.Cells(2, Field.Column).PasteSpecial xlPasteValues
+        Else
+            MsgBox (Field.Value & "Column not found")
+        End If
+    Next Field
+    InputWorkbook.Close
+```
