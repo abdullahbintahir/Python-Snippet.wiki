@@ -490,3 +490,24 @@ Next cell
 Application.DisplayAlerts = True
 End Sub
 ```
+Clearing the cells if someone tries to enter data in it
+```
+Private Sub Worksheet_Change(ByVal Target As Range)
+    ' Define the range you want to monitor
+    Dim monitoredRange As Range
+    Set monitoredRange = Me.Range("I30:BK35") ' Change this to your desired range
+
+    ' Check if the changed cell is within the monitored range
+    If Not Intersect(Target, monitoredRange) Is Nothing Then
+        ' Disable events to prevent an infinite loop
+        Application.EnableEvents = False
+
+        ' Clear the contents of the changed cell
+        Target.ClearContents
+        MsgBox "Please do not input Judge here!", vbCritical
+
+        ' Re-enable events
+        Application.EnableEvents = True
+    End If
+End Sub
+```
