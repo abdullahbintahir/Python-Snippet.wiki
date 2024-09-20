@@ -511,3 +511,24 @@ Private Sub Worksheet_Change(ByVal Target As Range)
     End If
 End Sub
 ```
+'Undo change if someone tries to change cells
+```
+Private Sub Worksheet_Change(ByVal Target As Range)
+    Dim WatchRange As Range
+    Dim IntersectRange As Range
+    
+    ' Define the range you want to protect
+    Set WatchRange = Me.Range("A1:B10") ' Change this to your desired range
+    
+    ' Check if the changed cell is within the protected range
+    Set IntersectRange = Intersect(Target, WatchRange)
+    
+    If Not IntersectRange Is Nothing Then
+        ' If it is, undo the change and show an error message
+        Application.EnableEvents = False
+        Application.Undo
+        MsgBox "You cannot change cells in this range!", vbExclamation
+        Application.EnableEvents = True
+    End If
+End Sub
+```
